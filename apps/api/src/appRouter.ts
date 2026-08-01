@@ -1,9 +1,12 @@
 import { publicProcedure, router } from "./trpc.js";
+import * as z from "zod";
 
 export const appRouter = router({
-  greeting: publicProcedure.query(({ input }) => {
-    return { message: `Hello, ${input}` };
-  }),
+  greeting: publicProcedure
+    .input(z.object({ name: z.string() }))
+    .query(({ input }) => {
+      return { message: `Hello, ${input.name}` };
+    }),
 });
 
-export type appRouter = typeof appRouter;
+export type AppRouter = typeof appRouter;

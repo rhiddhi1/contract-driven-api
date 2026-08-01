@@ -2,8 +2,11 @@
   "name": "api",
   "version": "1.0.0",
   "description": "",
-  "main": "./src/router.ts",
-  "types": "./src/router.ts",
+  "main": "./src/appRouter.ts",
+  "types": "./src/appRouter.ts",
+  "exports": {
+    ".": "./src/appRouter.ts"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
