@@ -28,11 +28,14 @@ const openapiDocument = generateOpenApiDocument(appRouter, {
   version: "1.0.0",
 });
 
-void writeFile("./openapi-specification.json", JSON.stringify(openapiDocument)).catch(
-  (error: unknown) => {
-    console.error("Unable to write the OpenAPI specification file", error);
-  },
-);
+try {
+  await writeFile(
+    new URL("../openapi-specification.json", import.meta.url),
+    JSON.stringify(openapiDocument, null, 2),
+  );
+} catch (error: unknown) {
+  console.error("Unable to write the OpenAPI specification file", error);
+}
 
 app.get("/", (_req, res) => {
   return res.json({ message: "Server is up and running" });
