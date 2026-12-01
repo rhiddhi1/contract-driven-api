@@ -11,4 +11,5 @@ export const greetingProcedure = publicProcedure
     },
   })
   .input(z.object({ name: z.string() }))
+  .output(z.object({ message: z.string() }))
   .query(({ input }) => ({ message: `Hello, ${input.name}` }));
