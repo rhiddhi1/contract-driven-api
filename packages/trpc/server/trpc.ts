@@ -1,6 +1,6 @@
 import { initTRPC } from "@trpc/server";
 import type { Context } from "./context.js";
-import { type OpenApiMeta } from "trpc-to-openapi";
+import type { OpenApiMeta } from "trpc-to-openapi";
 
 const t = initTRPC.context<Context>().meta<OpenApiMeta>().create();
 

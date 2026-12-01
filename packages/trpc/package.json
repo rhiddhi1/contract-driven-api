@@ -1,10 +1,17 @@
 {
-  "name": "trpc",
+  "name": "@contract-driven-api/trpc",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "dev": "tsc-watch --onSuccess \"node dist/index\""
+    "build": "tsc -p tsconfig.json"
   },
   "keywords": [],
   "author": "",
@@ -12,14 +19,11 @@
   "type": "module",
   "dependencies": {
     "@trpc/server": "^11.18.0",
-    "express": "^5.2.1",
     "trpc-to-openapi": "^3.5.0",
+    "@contract-driven-api/services": "workspace:*",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.1.2",
-    "tsc-watch": "^7.2.1",
     "typescript": "^7.0.2"
   }
 }

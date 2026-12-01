@@ -1,21 +1,17 @@
 {
-  "name": "trpc-setup",
-  "private": "true",
+  "name": "contract-driven-api",
+  "private": true,
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "pnpm --dir apps/api dev"
+    "dev:api": "pnpm --filter @contract-driven-api/api dev",
+    "dev:web": "pnpm --filter @contract-driven-api/web dev",
+    "build": "pnpm --recursive --if-present build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.1.2",
-      "onFail": "download"
-    }
-  },
+  "packageManager": "pnpm@11.1.2",
   "type": "module"
 }

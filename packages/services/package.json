@@ -1,18 +1,24 @@
 {
-  "name": "services",
+  "name": "@contract-driven-api/services",
+  "private": true,
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/todos.js",
+  "types": "./dist/todos.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/todos.d.ts",
+      "import": "./dist/todos.js"
+    }
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc -p tsconfig.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@types/node": "^26.1.2",
-    "tsc-watch": "^7.2.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {

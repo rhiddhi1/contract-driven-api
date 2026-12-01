@@ -1,7 +1,7 @@
-import z from "zod";
+import { z } from "zod";
 
 export const todoModel = z.object({
-  id: z.string().describe("UUID of the todo"),
+  id: z.string().describe("ID of the todo"),
   title: z.string().describe("Title of the todo"),
   description: z
     .string()
@@ -20,3 +20,9 @@ export type Todo = z.infer<typeof todoModel>;
 export const getAllTodosOutputModel = z.object({
   todos: z.array(todoModel),
 });
+
+const todos: Todo[] = [{ id: "3432", title: "title", isCompleted: false }];
+
+export function listTodos(): Todo[] {
+  return todos;
+}

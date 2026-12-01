@@ -1,8 +1,6 @@
-import z from "zod";
-import { router, publicProcedure } from "../../trpc.js";
-import { getAllTodosOutputModel, type Todo } from "./models.js";
-
-const Todos: Todo[] = [{ id: "3432", title: "title", isCompleted: false }];
+import { getAllTodosOutputModel, listTodos } from "@contract-driven-api/services";
+import { z } from "zod";
+import { publicProcedure, router } from "../../trpc.js";
 
 export const todoRouter = router({
   getAllTodos: publicProcedure
@@ -18,7 +16,7 @@ export const todoRouter = router({
     .output(getAllTodosOutputModel)
     .query(() => {
       return {
-        todos: Todos,
+        todos: listTodos(),
       };
     }),
 });

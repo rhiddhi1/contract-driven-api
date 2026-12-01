@@ -1,21 +1,24 @@
 {
-  "name": "web",
+  "name": "@contract-driven-api/web",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "./dist/main.js",
   "scripts": {
-    "dev": "tsx src/main.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm --filter @contract-driven-api/trpc... build && tsx src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@trpc/client": "^11.18.0",
-    "api": "workspace:*"
+    "@trpc/client": "^11.18.0"
   },
   "devDependencies": {
-    "tsx": "^4.23.1"
+    "@contract-driven-api/trpc": "workspace:*",
+    "@types/node": "^26.1.2",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
   }
 }

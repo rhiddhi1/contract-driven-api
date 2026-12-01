@@ -1,13 +1,15 @@
 import express, { type Express } from "express";
+import { writeFile } from "node:fs/promises";
 import cors from "cors";
 import * as trpcExpress from "@trpc/server/adapters/express";
+import { appRouter, createContext } from "@contract-driven-api/trpc";
 import {
   generateOpenApiDocument,
   createOpenApiExpressMiddleware,
 } from "trpc-to-openapi";
-import fs from "fs/promises";
 
-const app: Express = express();
+export const app: Express = express();
+export const port = Number(process.env.PORT ?? 4000);
 
 app.use(express.json());
 app.use(cors());
@@ -21,14 +23,18 @@ app.use(
 );
 
 const openapiDocument = generateOpenApiDocument(appRouter, {
-  baseUrl: "http://localhost:8000/api",
+  baseUrl: process.env.API_BASE_URL ?? `http://localhost:${port}/api`,
   title: "Todo server",
   version: "1.0.0",
 });
 
-fs.writeFile("./openapi-specification.json", JSON.stringify(openapiDocument));
+void writeFile("./openapi-specification.json", JSON.stringify(openapiDocument)).catch(
+  (error: unknown) => {
+    console.error("Unable to write the OpenAPI specification file", error);
+  },
+);
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   return res.json({ message: "Server is up and running" });
 });
 
@@ -40,9 +46,5 @@ app.get(
   "/api",
   createOpenApiExpressMiddleware({ router: appRouter, createContext }),
 );
-
-app.listen(4000, () => {
-  console.log("App running on port 4000");
-});
 
 export default app;

@@ -1,7 +1,2 @@
-import * as trpcExpress from "@trpc/server/adapters/express";
-
-const createContext = ({
-  req,
-  res,
-}: trpcExpress.CreateExpressContextOptions) => ({}); // no context
+export const createContext = () => ({});
 export type Context = Awaited<ReturnType<typeof createContext>>;

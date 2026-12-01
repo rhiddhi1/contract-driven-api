@@ -1,27 +1,23 @@
 {
-  "name": "api",
+  "name": "@contract-driven-api/api",
   "version": "1.0.0",
   "description": "",
-  "main": "./src/appRouter.ts",
-  "types": "./src/appRouter.ts",
-  "exports": {
-    ".": "./src/appRouter.ts"
-  },
+  "main": "./dist/index.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js"
+    "dev": "pnpm --filter @contract-driven-api/trpc... build && tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@contract-driven-api/trpc": "workspace:*",
     "@trpc/server": "^11.18.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "trpc-to-openapi": "^3.5.0",
-    "zod": "^4.4.3"
+    "trpc-to-openapi": "^3.5.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
